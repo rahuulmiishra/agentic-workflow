@@ -5,7 +5,7 @@ description: Use before changing any code in a web app feature you have not trac
 
 # Map feature
 
-Establish how the feature behaves today, from runtime evidence, and write it down once so every later step and session reuses it. Nothing is changed in this skill. Run as step 1 of fix-bug or build-feature, it ends by handing back to that skill's next step, not with a report or a stop. Scale depth to the task: a one-file text change needs Boundaries and the one Flow step it touches; anything touching state, requests, flags, or shared code gets every section.
+Establish how the feature behaves today, from runtime evidence, and write it down once so every later step and session reuses it. Nothing is changed in this skill. Run as step 1 of build-feature, it ends by handing back to that skill's next step, not with a report or a stop. Scale depth to the task: a one-file text change needs Boundaries and the one Flow step it touches; anything touching state, requests, flags, or shared code gets every section.
 
 ## Inputs
 
@@ -40,7 +40,7 @@ Missing fields: infer from `package.json` scripts, `README`, env files, and reco
 
 Blocked or inspection impossible: report the exact limitation, finish every section that does not depend on it, and never claim a runtime observation you did not make.
 
-## Clean verification (used by fix-bug and build-feature after any code change)
+## Clean verification (used by build-feature after any code change)
 
 1. `rg '\[TRACE\]|debugger'` across the repo and remove every hit.
 2. Rerun the target flow in the browser and record what you observed (network, state, UI) as evidence in the map.

@@ -77,3 +77,24 @@ claude /help        # within a Claude Code session
 ```
 
 Then invoke from anywhere with `/ship-pr <upstream>`.
+
+## Skills
+
+### `/bug-buster <bug> done="<done criteria>" [repo=<path>] [url=<local url>] [model=opus|sonnet|haiku] [context=same]`
+
+Fixes one reported bug and proves it. User-invoked only.
+
+1. Checks the bug and done criteria; asks if anything is missing or vague.
+2. A Haiku tracker agent keeps a live checklist page, which ends as the proof page.
+3. `bug-buster-fixer` reproduces, traces with `[BB]` logs, fixes only that bug (distrusting the existing code), and verifies with logs.
+4. `bug-buster-verifier` (a separate agent) removes our change to show the bug, restores it to show the fix, and looks for bugs our change introduced.
+5. Introduced bugs go back through the same cycle; after 3 cycles it asks you.
+6. When our fix introduced a bug, a learning is written to `~/.claude/agent-memory/bug-buster/MEMORY.md`.
+
+Files: `skills/bug-buster/` (`SKILL.md`, `swap.sh`) and `agents/bug-buster-{fixer,verifier,tracker}.md`. Install:
+
+```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+cp -R skills/bug-buster ~/.claude/skills/
+cp agents/bug-buster-*.md ~/.claude/agents/
+```

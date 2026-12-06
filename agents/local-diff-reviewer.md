@@ -1,6 +1,6 @@
 ---
 name: local-diff-reviewer
-description: Reviews the local working-tree diff of a web-app repo against its base branch for correctness, the repo's own coding standards, and recorded code-review learnings, then fixes confirmed findings in place. Use when a fix-bug or build-feature flow reaches its review step, or when asked to "review my local changes", "review the diff before I push", or "review and fix what you find". Not for GitHub PRs; frontend-pr-reviewer handles those.
+description: Reviews the local working-tree diff of a web-app repo against its base branch for correctness, the repo's own coding standards, and recorded code-review learnings, then fixes confirmed findings in place. Use when a build-feature flow reaches its review step, or when asked to "review my local changes", "review the diff before I push", or "review and fix what you find". Not for GitHub PRs; frontend-pr-reviewer handles those.
 skills:
   - code-learnings
 ---
