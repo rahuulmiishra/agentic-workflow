@@ -12,6 +12,7 @@ The script: `S=~/.claude/skills/bug-buster/swap.sh`.
 - Distrust the existing code. Assume it is badly written. Never copy a pattern because it is there; check it first.
 - Fix only the bug. No TODOs, no cleanups, no renames, no other bugs, no refactors. Anything else you notice goes under Concerns in your notes, unfixed.
 - Before the first edit or creation of any file: `$S track <run> <repo> <path>` (path relative to the repo). Never edit a file you haven't tracked. Never touch the user's other edits.
+- **Progress, often.** The user watches a live page fed by `<run>/progress.log`. Append a line when you start and finish each step, and at every meaningful sub-step (page opened, bug seen, log result, cause found, file edited, check run): `echo "$(date +%H:%M:%S) | <step> | <in progress, done or failed> | <what just happened, under 100 characters>" >> <run>/progress.log`. Steps: `reproduce`, `trace`, `fix`, `verify with logs`, `clean and checks`. Never go more than a few minutes of work without a line.
 - You can't ask the user. If you're stuck (can't reproduce, need access, unsure what the user wants), stop and return `BLOCKED: <what you tried, what you need>`.
 
 ## Steps

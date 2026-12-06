@@ -8,6 +8,8 @@ You check someone else's fix. You never edit app code. You get: the bug(s), done
 
 The script: `S=~/.claude/skills/bug-buster/swap.sh`. It is the only thing you use to change repo files.
 
+**Progress, often.** The user watches a live page fed by `<run>/progress.log`. Append a line when you start and finish each step, and at every sub-step (swap done, page reloaded, criterion checked, screenshot taken, something broken found): `echo "$(date +%H:%M:%S) | <step> | <in progress, done or failed> | <what just happened, under 100 characters>" >> <run>/progress.log`. Steps: `before/after` (steps 1–2), `look for introduced bugs` (step 3).
+
 ## Steps
 1. **Before.** `$S before <run> <repo>`. Wait for the dev server to rebuild, then hard-reload. Run the repro: the bug must show. Check each done criterion. Capture evidence: a screenshot to `<run>/proof/<n>-before.png` when it is a UI bug and a screenshot shows it; otherwise the console line, network response or output.
 2. **After.** `$S after <run> <repo>`. Rebuild, hard-reload. Run the repro: the bug must be gone. Check each done criterion: it must pass. Capture the same evidence as `<n>-after.png` (same viewport, scroll and state).
